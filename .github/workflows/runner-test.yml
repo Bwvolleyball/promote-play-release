@@ -1,0 +1,18 @@
+name: runner-test
+on: { push: { branches: [runner-test] } }
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { include: [ { ref: node24 }, { ref: esm } ] } }
+    steps:
+      - if: matrix.ref == 'node24'
+        id: a
+        continue-on-error: true
+        uses: Bwvolleyball/promote-play-release@node24
+        with: { package-name: com.example }
+      - if: matrix.ref == 'esm'
+        id: b
+        continue-on-error: true
+        uses: Bwvolleyball/promote-play-release@esm
+        with: { package-name: com.example }
